@@ -18,6 +18,8 @@ enum class Etapa {
     CONCLUIDO
 };
 
+/// 3.2. As Structs: Tabelas de Arquivos, Processos e Cadeado
+
 /**
  * @brief Converte um valor do enum Etapa para uma string legível no log.
  *
@@ -84,6 +86,8 @@ struct MutexSimulado {
     int pid_detentor = -1;
 };
 
+///3.3. Preparação e Auditoria do Arquivo Real (dados.txt)
+
 // ============================================================================
 // Funções Auxiliares de Arquivo Real (dados.txt)
 // ============================================================================
@@ -139,6 +143,8 @@ int inspecionar_arquivo_dados(
     }
     return valor;
 }
+
+///3.4. Sistema 1: As 4 Chamadas de Sistema Simuladas (open, read, write, close)
 
 // ============================================================================
 // Operações Equivalentes às Chamadas de Sistema: open, read, write, close
@@ -305,6 +311,8 @@ bool sim_close(
     return false;
 }
 
+///3.5. Sistema 2: O Cadeado de Exclusão Mútua (Mutex)
+
 // ============================================================================
 // Operações de Exclusão Mútua (Mutex Simulado)
 // ============================================================================
@@ -357,6 +365,8 @@ void liberar_bloqueio(
         mtx.pid_detentor = -1;
     }
 }
+
+///3.6. Sistema 3 (Função Obrigatória — Vale 3,0 Pontos): executar_etapa()
 
 // ============================================================================
 // FUNÇÃO OBRIGATÓRIA: Controle Individual das Etapas de Execução
@@ -612,6 +622,8 @@ int executar_cenario_b(
 
     return valor_final;
 }
+
+///3.7. Os Escalonadores (Situação A vs. Situação B) e o main()
 
 /**
  * @brief Ponto de entrada do simulador.
